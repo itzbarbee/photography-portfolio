@@ -14,14 +14,34 @@ Static photography portfolio website with HTML, CSS, and JavaScript.
 - `images/` - Photography images (DSC*.jpg files)
 
 ## Domain & Hosting
-- **Domain registrar**: GoDaddy
-- **Planned hosting**: GitHub Pages (gh CLI installed)
-- **Status**: Need to deploy to GitHub Pages and connect domain
+- **Domain**: johnbarbeecreative.com (GoDaddy)
+- **Hosting**: Netlify
+- **Repository**: https://github.com/itzbarbee/photography-portfolio
 
-## Next Steps
-1. Authenticate GitHub CLI (`gh auth login`)
-2. Create GitHub repository
-3. Push website files to repo
-4. Enable GitHub Pages
-5. Configure custom domain in GitHub Pages settings
-6. Update GoDaddy DNS to point to GitHub Pages
+## Deployment
+
+### URLs
+- **Production**: https://johnbarbeecreative.com
+- **Netlify URL**: https://itzbarbee-photography.netlify.app
+- **Admin**: https://app.netlify.com/projects/itzbarbee-photography
+
+### Deploy Commands
+```bash
+# Deploy to production
+netlify deploy --prod --dir=.
+
+# Preview deploy (staging)
+netlify deploy --dir=.
+```
+
+### DNS Configuration (GoDaddy)
+| Type | Name | Value |
+|------|------|-------|
+| A | @ | 75.2.60.5 |
+| CNAME | www | itzbarbee-photography.netlify.app |
+
+### CI/CD
+To enable automatic deploys from GitHub:
+1. Go to https://app.netlify.com/projects/itzbarbee-photography/configuration/deploys
+2. Link the GitHub repository
+3. Pushes to `master` branch will auto-deploy
